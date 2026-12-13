@@ -1,0 +1,9 @@
+# Runs MongoDB only. The API and the Vite dev server run on your machine (see README for why).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports: ["127.0.0.1:27017:27017"]
+    volumes: [mongo_data:/data/db]
+volumes:
+  mongo_data:

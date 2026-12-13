@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #090d14;
+  --color-panel: #111722;
+  --color-raised: #192230;
+  --color-edge: #252f40;
+  --color-fg: #edf2f8;
+  --color-mute: #91a0b5;
+  --color-gold: #f7c84b;
+  --color-ok: #38d996;
+  --color-bad: #fb7185;
+  --color-warn: #f7c84b;
+}
+
+body {
+  @apply bg-ink text-fg font-sans antialiased;
+  background-image: radial-gradient(circle at 50% -20%, rgba(247, 200, 75, 0.055), transparent 32rem);
+}
+
+input, select, textarea { @apply bg-ink border border-edge rounded-lg px-3 py-2.5 text-sm w-full text-fg placeholder:text-mute/60; }
+input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { @apply outline-2 outline-offset-2 outline-gold; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold border border-edge bg-raised text-fg hover:border-mute/50 hover:bg-edge disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-colors; }
+.btn-primary { @apply bg-gold text-ink border-gold hover:bg-[#ffda72] hover:border-[#ffda72]; }
+.btn-danger { @apply text-bad border-bad/30 hover:bg-bad/10; }
+.card { @apply bg-panel border border-edge rounded-xl shadow-[0_12px_40px_rgba(0,0,0,.12)]; }
+.label { @apply block text-sm text-mute mb-1; }
+.page-shell { @apply mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-gold; }
+.table-scroll { @apply overflow-x-auto; }
+
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px; }
+}
