@@ -1,8 +1,13 @@
+import { randomUUID } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 import User from '../models/User.js';
 
-export const signToken = (user) => jwt.sign({ id: user._id }, config.jwtSecret, { expiresIn: '7d' });
+export const signToken = (user) => jwt.sign(
+  { id: user._id },
+  config.jwtSecret,
+  { expiresIn: '7d', jwtid: randomUUID() }
+);
 
 export async function requireAuth(req, res, next) {
   const header = req.headers.authorization || '';

@@ -11,7 +11,7 @@ const contests = [
     startOffsetMinutes: -45,
     durationMinutes: 120,
     problems: [
-      ['sum-of-two-numbers', 100],
+      ['array-sum', 100],,
       ['pair-with-target', 200],
       ['climbing-stairs', 300],
     ],

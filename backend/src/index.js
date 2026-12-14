@@ -14,6 +14,7 @@ import adminContestRoutes from './routes/adminContests.js';
 import studyPlanRoutes from './routes/studyPlans.js';
 import leaderboardRoutes from './routes/leaderboards.js';
 import { checkDocker } from './judge/index.js';
+import { setServers } from 'node:dns';
 
 const app = express();
 app.use(helmet());
@@ -41,7 +42,7 @@ app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: 'Something went wrong on the server' });
 });
-
+setServers(['8.8.8.8', '1.1.1.1']);
 await mongoose.connect(config.mongoUri);
 console.log('[db] connected');
 await checkDocker();
