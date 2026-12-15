@@ -508,7 +508,7 @@ for (const p of problems) {
   slugs.add(p.slug);
   if (p.testCases.filter((t) => t.isSample).length === 0) throw new Error(`Missing sample: ${p.slug}`);
 }
-console.log(`Validating ${problems.length} problems and ${problems.reduce((n, p) => n + p.testCases.length, 0)} test cases through Docker...`);
+console.log(`Validating ${problems.length} problems and ${problems.reduce((n, p) => n + p.testCases.length, 0)} test cases through OnlineCompiler...`);
 let validated = 0;
 for (const p of problems) {
   const result = await judgeTests({

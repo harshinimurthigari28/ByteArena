@@ -1,4 +1,3 @@
-import { spawn } from 'node:child_process';
 import { languages } from './languages/index.js';
 import { runInSandbox } from './sandbox.js';
 import { config } from '../config.js';
@@ -16,10 +15,12 @@ async function exec(opts) {
 const normalize = (s) => s.replace(/\r\n/g, '\n').split('\n').map((l) => l.trimEnd()).join('\n').trimEnd();
 
 function failure(r) {
-  if (r.spawnError || r.exitCode === 125) return 'Internal Error';
+  if (r.spawnError || r.exitCode === -1) return 'Internal Error';
   if (r.timedOut) return 'Time Limit Exceeded';
   if (r.truncated) return 'Output Limit Exceeded';
   if (r.exitCode === 137) return 'Memory Limit Exceeded';
+  if (r.exitCode === 124) return 'Time Limit Exceeded';
+  if (r.exitCode === 153) return 'Output Limit Exceeded';
   if (r.exitCode !== 0) return 'Runtime Error';
   return null;
 }
@@ -54,11 +55,5 @@ export async function runCustom({ language, code, input, timeLimitMs, memoryLimi
 }
 
 export async function checkDocker() {
-  for (const lang of Object.values(languages)) {
-    await new Promise((resolve) => {
-      const p = spawn('docker', ['image', 'inspect', lang.image], { stdio: 'ignore' });
-      p.on('error', () => { console.warn('[judge] WARNING: `docker` not found. Running code will fail.'); resolve(); });
-      p.on('close', (c) => { if (c !== 0) console.warn(`[judge] WARNING: image ${lang.image} missing or Docker not running. Run: docker pull ${lang.image}`); resolve(); });
-    });
-  }
+  return true;
 }
